@@ -15,6 +15,8 @@ function runCLI(args = [], timeout = 5000, clearEnv = false) {
     if (clearEnv) {
       // Clear only the specific env vars we care about
       delete env.TOGGL_API_TOKEN;
+      delete env.TOGGL_API;
+      delete env.TOGGL_ORGANIZATION_ID;
       delete env.TOGGL_WORKSPACE_ID;
       delete env.TOGGL_PROJECT_ID;
       delete env.JIRA_API_TOKEN;
