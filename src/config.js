@@ -20,12 +20,15 @@ if (existsSync(cwdEnvPath)) {
   dotenv.config();
 }
 
+export const SUPPORTED_TOGGL_APIS = ['track', 'focus'];
 export const config = {
   toggl: {
     apiToken: process.env.TOGGL_API_TOKEN,
+    organizationId: process.env.TOGGL_ORGANIZATION_ID,
     workspaceId: process.env.TOGGL_WORKSPACE_ID,
     projectId: process.env.TOGGL_PROJECT_ID,
-    apiUrl: 'https://api.track.toggl.com/api/v9'
+    // Which Toggl product to talk to: 'track' (default) or 'focus'
+    api: process.env.TOGGL_API || 'track'
   },
   jira: {
     apiToken: process.env.JIRA_API_TOKEN,
@@ -38,8 +41,17 @@ export const config = {
 };
 
 export function validateConfig() {
+  if (!SUPPORTED_TOGGL_APIS.includes(config.toggl.api)) {
+    throw new Error(
+      `Invalid TOGGL_API value "${config.toggl.api}". Supported values: ${SUPPORTED_TOGGL_APIS.join(', ')}.`
+    );
+  }
+
   const required = [
     { key: 'TOGGL_API_TOKEN', value: config.toggl.apiToken },
+    ...(config.toggl.api === 'focus'
+      ? [{ key: 'TOGGL_ORGANIZATION_ID', value: config.toggl.organizationId }]
+      : []),
     { key: 'TOGGL_WORKSPACE_ID', value: config.toggl.workspaceId },
     { key: 'TOGGL_PROJECT_ID', value: config.toggl.projectId },
     { key: 'JIRA_API_TOKEN', value: config.jira.apiToken },

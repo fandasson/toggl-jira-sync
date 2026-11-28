@@ -245,6 +245,8 @@ async function configCommand() {
   console.log(chalk.cyan('Current configuration:'));
   console.log('\nToggl:');
   console.log(`  API Token: ${config.toggl.apiToken ? '***' + config.toggl.apiToken.slice(-4) : 'Not set'}`);
+  console.log(`  API: ${config.toggl.api}`);
+  console.log(`  Organization ID: ${config.toggl.organizationId || 'Not set'}`);
   console.log(`  Workspace ID: ${config.toggl.workspaceId || 'Not set'}`);
   console.log(`  Project ID: ${config.toggl.projectId || 'Not set'}`);
   console.log('\nJira:');
@@ -266,9 +268,12 @@ async function configCommand() {
     console.log('Create one with the following content:');
     console.log(chalk.gray(`
 # Toggl Configuration
+TOGGL_API=track  # track (default) | focus
 TOGGL_API_TOKEN=your_toggl_api_token_here
 TOGGL_WORKSPACE_ID=your_workspace_id_here
 TOGGL_PROJECT_ID=your_project_id_here
+# required only when TOGGL_API=focus
+TOGGL_ORGANIZATION_ID=your_organization_id_here  
 
 # Jira Configuration
 JIRA_API_TOKEN=your_jira_api_token_here
